@@ -1,5 +1,6 @@
 #!/bin/bash
-# make-small-emscripten.sh <Emscripten 2.0.8 "install" folder> <new folder> <LLVM licence> <Binaryen licence>
+# make-small-emscripten.sh <Emscripten 2.0.8 "install" folder> <new folder> <LLVM licence> <Binaryen licence> [more files for licences/]
+# For Linux, also the three GNU files (tools/dl-gnu-licences/: GPL-3.0.txt, GCC-Runtime-Library-Exception-3.1.txt, README-GNU.txt).
 # The licences: llvm/LICENSE.TXT at 1a7a9efec3cf872dcf3e1a6e6fe39e797c4d9fc6, and Binaryen's LICENSE at b8b457dda.
 # Copies only what rebuild-mp3.sh needs (tried on macOS, 1 Dec 2026: the same mp3.wasm). The Linux copy is made the same way, but no build was tried with it.
 set -euo pipefail
@@ -13,3 +14,4 @@ cp -R "$FROM/emscripten/third_party/terser" "$TO/emscripten/third_party/"
 mkdir "$TO/licences"
 cp "$3" "$TO/licences/LLVM-clang-lld-LICENSE.TXT"
 cp "$4" "$TO/licences/Binaryen-LICENSE"
+for more in "${@:5}"; do cp "$more" "$TO/licences/"; done

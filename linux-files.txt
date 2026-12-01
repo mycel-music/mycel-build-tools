@@ -3167,7 +3167,10 @@ link - libclang.so.12 lib/libclang.so.12git
 file x 060d75623dd2ebceceda29240b347d4fc4e9b6c753af6aac40efc1fa0b644aca libexec/c++-analyzer
 file x 1d6d08ff518cb69407fd371c064c700d9e676a4dea0723c0499558226e448b09 libexec/ccc-analyzer
 file - b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1 licences/Binaryen-LICENSE
+file - 054788966c4fb1d7674c53257061c7524eeeb2173d201755d4da185110a4c114 licences/GCC-Runtime-Library-Exception-3.1.txt
+file - 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986 licences/GPL-3.0.txt
 file - 8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee licences/LLVM-clang-lld-LICENSE.TXT
+file - 406b041840f249d498bb051380c060031166f2f07efb2496ca46b95ae1c964af licences/README-GNU.txt
 file x 8a1f0c9acb341a32e55839abc131f5ecb1a1ab68e462b30400914f24bd392674 share/clang/clang-format-bbedit.applescript
 file x da1f34623ad39c8d2b154eb6eb43122b5a0e142581a5761e4822cc903b1c065d share/clang/clang-format-diff.py
 file x f78b159b5b01b4a6cd168d98e2a315d84234a34d6e73ae14e64eb92f7df6635b share/clang/clang-format-sublime.py

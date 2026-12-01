@@ -1,0 +1,29 @@
+# Starts only by hand (Actions → Test the packed Linux files → Run workflow).
+# It needs "contents: write" only because GitHub shows draft releases to nobody else. It changes nothing, and only the
+# download step gets the token.
+name: Test the packed Linux files
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The (draft) release to test
+        required: true
+        default: emscripten-2.0.8
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Get this repository and the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh repo clone "$GITHUB_REPOSITORY" repo -- --depth 1
+          test "$(git -C repo rev-parse HEAD)" = "$GITHUB_SHA"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/files"
+          ls -l "$RUNNER_TEMP/files"
+      - name: Test
+        run: ./repo/test-packed.sh "$RUNNER_TEMP/files" "$RUNNER_TEMP/test"
