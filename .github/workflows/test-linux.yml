@@ -1,0 +1,18 @@
+# Starts only by hand (Actions → Test the Linux copy → Run workflow).
+name: Test the Linux copy
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Get this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo clone "$GITHUB_REPOSITORY" repo -- --depth 1
+          test "$(git -C repo rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Test
+        run: ./repo/test-linux.sh "$RUNNER_TEMP/test"
