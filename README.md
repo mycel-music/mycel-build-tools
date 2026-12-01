@@ -7,6 +7,7 @@ Work in progress, private for now. This will hold a copy of the tools that build
 |---|---|
 | `encoder-source.tar.gz` | the source code and build instructions for Mycel sites, as they were when the tests were written |
 | `make-small-emscripten.sh` | makes the small copy from the full Emscripten package |
+| `pack.py` | packs a small copy without anything about the computer it was packed on |
 | `linux-files.txt` | every file in our small Linux copy, with its SHA-256 (made by `list-files.py`) |
 | `SHA256SUMS` | the checksums of the four files for the release: both small copies and both Node.js packages (unchanged) |
 | `test-linux.sh` | makes the Linux copy from the official packages and builds with it |
